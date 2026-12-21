@@ -1,0 +1,65 @@
+{
+  "name": "mcp-diff-guard",
+  "version": "0.1.0",
+  "description": "MCP server and CLI that inspects staged git diffs, PRs, and files for AI-coding pitfalls (hallucinated imports, empty catch blocks, hardcoded secrets, debug logs, unused deps).",
+  "license": "MIT",
+  "type": "module",
+  "author": "TikTokGrok",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TikTokGrok/mcp-diff-guard.git"
+  },
+  "homepage": "https://github.com/TikTokGrok/mcp-diff-guard#readme",
+  "bugs": {
+    "url": "https://github.com/TikTokGrok/mcp-diff-guard/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "git-diff",
+    "linter",
+    "static-analysis",
+    "ast",
+    "typescript",
+    "ai-coding",
+    "cursor",
+    "claude-code",
+    "code-review"
+  ],
+  "bin": {
+    "mcp-diff-guard": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('fs'); fs.chmodSync('dist/cli.js', 0o755);\"",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "typescript": "^5.8.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "vitest": "^3.1.0"
+  }
+}
